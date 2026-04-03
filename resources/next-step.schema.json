@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://next-step-spawner.dev/schema/next-step.schema.json",
+  "title": "Next Step Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "sourceSessionId",
+    "sourceAgent",
+    "generatedAt",
+    "steps"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "sourceSessionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceAgent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "agent",
+          "prompt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "agent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          },
+          "send": {
+            "type": "boolean"
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "planFile": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "repeatHint": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

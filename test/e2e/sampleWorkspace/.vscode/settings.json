@@ -1,0 +1,8 @@
+{
+  "nextStepSpawner.ingest.mode": "sidecar-file",
+  "nextStepSpawner.ingest.path": ".next-step-spawner/latest.json",
+  "nextStepSpawner.launch.adapter": "promptFile",
+  "nextStepSpawner.repeatCycle.enabled": true,
+  "nextStepSpawner.repeatCycle.maxIterations": 1,
+  "nextStepSpawner.debug.enableOutputChannel": true
+}

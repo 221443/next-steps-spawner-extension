@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sourceSessionId": "session-124",
+  "sourceAgent": "Delivery Coordinator",
+  "generatedAt": "2026-04-03T12:05:00.000Z",
+  "steps": [
+    {
+      "id": "missing-agent-step",
+      "title": "Invalid step missing agent",
+      "prompt": "This should fail validation because the required agent field is missing."
+    }
+  ]
+}

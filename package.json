@@ -1,0 +1,193 @@
+{
+  "name": "next-step-spawner",
+  "displayName": "Next Step Spawner",
+  "description": "Turn structured workflow next steps into launchable fresh Copilot Chat sessions.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "Other",
+    "Chat"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nextStepSpawner.refresh",
+        "title": "Next Step Spawner: Refresh Next Steps"
+      },
+      {
+        "command": "nextStepSpawner.spawnSelected",
+        "title": "Next Step Spawner: Spawn Selected Step"
+      },
+      {
+        "command": "nextStepSpawner.spawnById",
+        "title": "Next Step Spawner: Spawn Step By Id"
+      },
+      {
+        "command": "nextStepSpawner.complete",
+        "title": "Next Step Spawner: Mark Step Complete"
+      },
+      {
+        "command": "nextStepSpawner.dismiss",
+        "title": "Next Step Spawner: Dismiss Step"
+      },
+      {
+        "command": "nextStepSpawner.inspect",
+        "title": "Next Step Spawner: Inspect Step"
+      },
+      {
+        "command": "nextStepSpawner.clearCompleted",
+        "title": "Next Step Spawner: Clear Completed Steps"
+      },
+      {
+        "command": "nextStepSpawner.openOutput",
+        "title": "Next Step Spawner: Open Output"
+      },
+      {
+        "command": "nextStepSpawner.pickStep",
+        "title": "Next Step Spawner: Pick Step"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "nextStepSpawner.nextStepsView",
+          "name": "Next Steps"
+        }
+      ]
+    },
+    "menus": {
+      "view/item/context": [
+        {
+          "when": "view == nextStepSpawner.nextStepsView && viewItem =~ /pending|failed/",
+          "command": "nextStepSpawner.spawnSelected",
+          "group": "inline"
+        },
+        {
+          "when": "view == nextStepSpawner.nextStepsView && viewItem =~ /pending|launched|failed/",
+          "command": "nextStepSpawner.inspect",
+          "group": "navigation"
+        },
+        {
+          "when": "view == nextStepSpawner.nextStepsView && viewItem =~ /launched|failed/",
+          "command": "nextStepSpawner.complete",
+          "group": "navigation"
+        },
+        {
+          "when": "view == nextStepSpawner.nextStepsView && viewItem =~ /pending|launched|failed/",
+          "command": "nextStepSpawner.dismiss",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Next Step Spawner",
+      "properties": {
+        "nextStepSpawner.ingest.mode": {
+          "type": "string",
+          "enum": [
+            "sidecar-file",
+            "transcript-json-block"
+          ],
+          "default": "sidecar-file",
+          "description": "How the extension reads structured next-step payloads."
+        },
+        "nextStepSpawner.ingest.path": {
+          "type": "string",
+          "default": ".next-step-spawner/latest.json",
+          "description": "Relative path from the workspace root to the sidecar file or transcript artifact."
+        },
+        "nextStepSpawner.launch.adapter": {
+          "type": "string",
+          "enum": [
+            "clipboardFallback",
+            "promptFile",
+            "experimentalCommand"
+          ],
+          "default": "clipboardFallback",
+          "description": "How the extension surfaces the generated prompt after opening a new chat session."
+        },
+        "nextStepSpawner.launch.autoMarkLaunched": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically mark a step as launched after a successful spawn flow."
+        },
+        "nextStepSpawner.launch.enableExperimentalCommand": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable experimental direct-command launch behavior. This path is unstable and disabled by default."
+        },
+        "nextStepSpawner.launch.experimentalCommandId": {
+          "type": "string",
+          "default": "",
+          "description": "Command id used by the experimental launch adapter when enabled."
+        },
+        "nextStepSpawner.repeatCycle.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the extension-owned bounded repeat cycle."
+        },
+        "nextStepSpawner.repeatCycle.maxIterations": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "default": 1,
+          "description": "Maximum number of extension-owned repeat-cycle iterations for a step."
+        },
+        "nextStepSpawner.llm.vendor": {
+          "type": "string",
+          "default": "copilot",
+          "description": "Vendor metadata used in extension-owned repeat-cycle records."
+        },
+        "nextStepSpawner.llm.family": {
+          "type": "string",
+          "default": "gpt-5.4",
+          "description": "Logical model family used in extension-owned repeat-cycle records."
+        },
+        "nextStepSpawner.llm.model": {
+          "type": "string",
+          "default": "GPT-5.4",
+          "description": "Display model name used in extension-owned repeat-cycle records."
+        },
+        "nextStepSpawner.debug.enableOutputChannel": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the dedicated Next Step Spawner output channel."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "clean": "rimraf out *.vsix",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint . --ext .ts",
+    "pretest": "npm run build",
+    "test": "node ./out/test/runTest.js",
+    "test:unit": "node ./out/test/runTest.js unit",
+    "test:integration": "node ./out/test/runTest.js integration",
+    "test:e2e": "node ./out/test/runTest.js e2e",
+    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "validate": "npm run lint && npm run test && npm run package"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.99.0",
+    "@typescript-eslint/eslint-plugin": "^8.29.1",
+    "@typescript-eslint/parser": "^8.29.1",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.3.2",
+    "eslint": "^9.24.0",
+    "mocha": "^11.1.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.8.3"
+  }
+}

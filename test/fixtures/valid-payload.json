@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "sourceSessionId": "session-123",
+  "sourceAgent": "Delivery Coordinator",
+  "generatedAt": "2026-04-03T12:00:00.000Z",
+  "steps": [
+    {
+      "id": "wire-rider-auth",
+      "title": "Wire rider app to auth endpoints",
+      "agent": "Delivery Coordinator",
+      "prompt": "Implement the next approved step: wire the rider app to the auth endpoints, move profile creation behind authenticated account setup, keep changes API-first, and validate changed scope.",
+      "send": true,
+      "priority": 1,
+      "tags": ["rider", "auth", "api-client"],
+      "files": ["apps/rider-mobile/**", "packages/api-client/**"],
+      "planFile": "plans/auth-plan.md",
+      "repeatHint": "max:2"
+    }
+  ]
+}
