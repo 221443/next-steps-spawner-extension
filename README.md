@@ -70,10 +70,13 @@ Disabled by default. This requires both `nextStepSpawner.launch.enableExperiment
 
 ## Testing Instructions
 
-- `npm test` runs all test layers inside the VS Code Extension Host.
-- `npm run test:unit` runs unit tests only.
-- `npm run test:integration` runs integration tests only.
-- `npm run test:e2e` runs the sample-workspace workflow tests.
+- `npm test` runs the fast unit suite for local development.
+- `npm run test:unit` runs the same unit suite explicitly.
+- `npm run test:integration` runs extension-host integration tests.
+- `npm run test:e2e` runs the sample-workspace extension-host workflow tests.
+- `npm run test:all` runs unit, integration, and e2e in sequence.
+
+If the local VS Code installation is mid-update, the extension-host suites can fail before test execution starts with `Code is currently being updated`. In that case, run `npm test` for the local dev loop and rerun `npm run test:integration` or `npm run test:e2e` after the VS Code update lock clears.
 
 ## Build And Package
 

@@ -48,6 +48,8 @@ async function main(): Promise<void> {
 }
 
 void main().catch((error) => {
+  console.error('Extension-host tests could not start.');
+  console.error('If the console shows "Code is currently being updated", close pending VS Code updaters and rerun the integration or e2e suite after the update lock clears.');
   console.error(error);
   process.exit(1);
 });

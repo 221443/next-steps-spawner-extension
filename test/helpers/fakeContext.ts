@@ -1,7 +1,7 @@
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import * as vscode from 'vscode';
+import type * as vscode from 'vscode';
 import type { MementoLike } from '../../src/state/nextStepStore';
 
 class FakeMemento implements MementoLike {
@@ -17,9 +17,10 @@ class FakeMemento implements MementoLike {
 }
 
 export async function createFakeExtensionContext(prefix = 'next-step-spawner-test'): Promise<vscode.ExtensionContext> {
+  const vscodeModule = await import('vscode');
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), `${prefix}-`));
-  const storageUri = vscode.Uri.file(tempDir);
-  const extensionUri = vscode.Uri.file(path.resolve(__dirname, '..', '..', '..'));
+  const storageUri = vscodeModule.Uri.file(tempDir);
+  const extensionUri = vscodeModule.Uri.file(path.resolve(__dirname, '..', '..', '..'));
   const fakeState = new FakeMemento();
 
   return {
@@ -32,7 +33,7 @@ export async function createFakeExtensionContext(prefix = 'next-step-spawner-tes
     extensionPath: extensionUri.fsPath,
     environmentVariableCollection: {} as vscode.EnvironmentVariableCollection,
     asAbsolutePath: (relativePath: string) => path.join(extensionUri.fsPath, relativePath),
-    extensionMode: vscode.ExtensionMode.Test,
+    extensionMode: vscodeModule.ExtensionMode.Test,
     logUri: storageUri,
     logPath: storageUri.fsPath,
     storagePath: storageUri.fsPath,

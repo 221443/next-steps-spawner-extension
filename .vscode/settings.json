@@ -1,0 +1,8 @@
+{
+  "nextStepSpawner.ingest.mode": "transcript-json-block",
+  "nextStepSpawner.ingest.path": ".next-step-spawner/this-chat-transcript.md",
+  "nextStepSpawner.launch.adapter": "promptFile",
+  "nextStepSpawner.repeatCycle.enabled": true,
+  "nextStepSpawner.repeatCycle.maxIterations": 1,
+  "nextStepSpawner.debug.enableOutputChannel": true
+}
